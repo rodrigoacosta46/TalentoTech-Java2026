@@ -3,6 +3,7 @@ package BLL;
 import java.util.ArrayList;
 
 import DAL.ProductoDAL;
+import exceptions.ProductoException;
 import models.Producto;
 
 public class ProductoBLL {
@@ -28,13 +29,13 @@ public class ProductoBLL {
 
     public ArrayList<Producto> obtenerTodos() {
         ArrayList<Producto> productos = dal.obtenerTodos();
-        if (productos.isEmpty()) throw new RuntimeException("No hay productos que mostrar");
+        if (productos.isEmpty()) throw new ProductoException("No hay productos que mostrar");
         return productos;
     }
 
     public static void validarProducto(Producto p) {
-        if (p.getNombre() == null || p.getNombre().trim().isEmpty()) throw new IllegalArgumentException("El nombre no puede estar vacío.");
-        if (p.getPrecio() < 0) throw new IllegalArgumentException("El precio no puede ser negativo.");
-        if (p.getStock() < 0) throw new IllegalArgumentException("El stock no puede ser negativo.");
+        if (p.getNombre() == null || p.getNombre().trim().isEmpty()) throw new ProductoException("El nombre no puede estar vacío.");
+        if (p.getPrecio() < 0) throw new ProductoException("El precio no puede ser negativo.");
+        if (p.getStock() < 0) throw new ProductoException("El stock no puede ser negativo.");
     }
 }

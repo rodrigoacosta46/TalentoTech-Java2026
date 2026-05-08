@@ -5,6 +5,8 @@ import java.util.Scanner;
 
 import BLL.PedidoBLL;
 import BLL.ProductoBLL;
+import exceptions.PedidoException;
+import exceptions.ProductoException;
 import models.LineaPedido;
 import models.Pedido;
 import models.Producto;
@@ -37,10 +39,10 @@ public class PedidoUI {
                 flagSalir = ValidarEntradas.leerTexto(sc, "Confirmar pedido (C), Continuar (ENTER)").toUpperCase();
             }
             bll.agregarPedido(new Pedido(lineas));
-        } catch (RuntimeException e) {
+            System.out.println("Se ha registrado el pedido con exito!");
+        } catch (PedidoException | ProductoException e) {
             System.out.println(e.getMessage());
         }
-        System.out.println("Se ha registrado el pedido con exito!");
     }
 
     public void mostrarPedidos() {
@@ -49,7 +51,7 @@ public class PedidoUI {
             for(Pedido p : bll.obtenerTodos()) {
                 System.out.println(p);
             }
-        } catch (RuntimeException e) {
+        } catch (PedidoException e) {
             System.out.println(e.getMessage());
         }
     }

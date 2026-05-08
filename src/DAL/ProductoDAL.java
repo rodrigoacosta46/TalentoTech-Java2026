@@ -2,6 +2,7 @@ package DAL;
 
 import java.util.ArrayList;
 
+import exceptions.ProductoException;
 import models.Producto;
 
 public class ProductoDAL {
@@ -47,7 +48,7 @@ public class ProductoDAL {
                 return p;
             }
         }
-        throw new RuntimeException("No se encontró un producto con id " + productoId);
+        throw new ProductoException("No se encontró un producto con id " + productoId);
     }
 
     private void semilla() {

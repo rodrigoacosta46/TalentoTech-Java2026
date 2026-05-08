@@ -3,6 +3,7 @@ package UI;
 import java.util.Scanner;
 
 import BLL.ProductoBLL;
+import exceptions.ProductoException;
 import models.Producto;
 import utils.ValidarEntradas;
 
@@ -24,7 +25,7 @@ public class ProductoUI {
         try {
             bll.agregarProducto(new Producto(nombre, precio, stock));
             System.out.println("... Se ha agregado nuevo producto");
-        } catch (RuntimeException e) {
+        } catch (ProductoException e) {
             System.out.println(e.getMessage());
         }
     }
@@ -36,7 +37,7 @@ public class ProductoUI {
         try {
             bll.eliminarProducto(idProducto);
             System.out.println("... Se ha eliminado el producto de id "+idProducto);
-        } catch (RuntimeException e) {
+        } catch (ProductoException e) {
             System.out.println(e.getMessage());
         }
     }
@@ -48,7 +49,7 @@ public class ProductoUI {
         try {
             Producto p = bll.buscarProducto(idProducto);
             System.out.println(p.toString());
-        } catch (RuntimeException e) {
+        } catch (ProductoException e) {
             System.out.println(e.getMessage());
         }
     }
@@ -63,7 +64,7 @@ public class ProductoUI {
         try {
             bll.actualizarProducto(idProducto, new Producto(nombre, precio, stock));
             System.out.println("... Se ha actualizado el producto de id "+idProducto);
-        } catch (RuntimeException e) {
+        } catch (ProductoException e) {
             System.out.println(e.getMessage());
         }
     }
@@ -73,7 +74,7 @@ public class ProductoUI {
             for (Producto p : bll.obtenerTodos()) {
                 System.out.println(p);
             }
-        } catch (RuntimeException e) {
+        } catch (ProductoException e) {
             System.out.println(e.getMessage());
         }
     }
